@@ -240,7 +240,7 @@ def extract_for_persona(
 
 
 def main():
-    device = "cuda" if torch.cuda.is_available() else "cpu"
+    device = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
     print(f"Loading {config.MODEL_NAME} on {device}...")
     model, tokenizer = load_model_and_tokenizer(
         config.MODEL_NAME, device, config.TORCH_DTYPE,

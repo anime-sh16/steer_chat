@@ -176,7 +176,7 @@ def main():
 
     target_personas = args.personas or list(chosen_all.keys())
 
-    device = "cuda" if torch.cuda.is_available() else "cpu"
+    device = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
     banner(f"Loading {ec.MODEL_NAME} on {device}")
     model, tokenizer = load_model_and_tokenizer(ec.MODEL_NAME, device, ec.TORCH_DTYPE)
 

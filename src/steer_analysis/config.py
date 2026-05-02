@@ -25,7 +25,7 @@ ANALYSIS_DIR.mkdir(exist_ok=True)
 MODEL_NAME = "google/gemma-4-E2B-it"
 MAX_NEW_TOKENS = 1000        # generation budget per rollout — needs to be enough for thinking + answer
 DO_SAMPLE = False            # deterministic for reproducibility during extraction
-TORCH_DTYPE = "bfloat16"     # "bfloat16" on CUDA, "float32" on CPU
+TORCH_DTYPE = "bfloat16"     # "bfloat16" on CUDA/MPS, "float32" on CPU
 
 
 # ----- which personas to process -----

@@ -34,7 +34,7 @@ def load_model_and_tokenizer(model_name: str, device: str, dtype: str):
     torch_dtype = getattr(torch, dtype)
     model = AutoModelForCausalLM.from_pretrained(
         model_name,
-        dtype=torch_dtype if device == "cuda" else torch.float32,
+        dtype=torch_dtype if device in ("cuda", "mps") else torch.float32,
         device_map=device,
     )
     model.eval()
