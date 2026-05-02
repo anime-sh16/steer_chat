@@ -1713,7 +1713,7 @@ wheels = [
 ]
 
 [[package]]
-name = "steer"
+name = "steer-chat"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
